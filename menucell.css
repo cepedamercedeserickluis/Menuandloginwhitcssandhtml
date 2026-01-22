@@ -1,0 +1,314 @@
+body {
+  min-height: 100vh;
+  background-image: linear-gradient(to right, #071d35, #14345f, #6e8fcb);
+  margin: 0;
+  font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+}
+
+/* ===== NAV FIJO ===== */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 80px;
+  background-color: rgba(225, 225, 225, 0.15);
+  z-index: 1000;
+}
+
+/* CONTENEDOR DEL NAV */
+.nav_container {
+   width: 100%;
+  max-width: 1200px;   /* opcional */
+  padding: 20 20px;    /* espacio interno */
+  margin: 16;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 80px;
+
+  --menu-icon: url("/menu.svg");
+  --transform-menu: translateX(-100%);
+}
+
+/* CAMBIO AL ABRIR */
+.nav_container:has(.nav_input:checked) {
+  --menu-icon: url("/x.svg");
+  --transform-menu: translateX(0);
+    transition: background-color 0.3s ease;
+  background-color: rgb(53, 46, 104);
+
+}
+
+.nav_input {
+  display: none;
+}
+img{
+  width: 100px;
+  height: 80px;
+}
+
+/* ===== MENU HAMBURGUESA ===== */
+.nav_list {
+  position: fixed;
+  top: 80px;              /* 🔑 debajo del header */
+  left: 0;
+  width: 100%;
+  height: calc(100vh - 80px);
+
+  transform: var(--transform-menu);
+  background-color: rgb(42, 42, 82);
+  list-style: none;
+
+  display: grid;
+  place-content: center;
+  gap: 2rem;
+
+  padding: 0;
+  margin: 0;
+
+  transition: transform 0.5s ease;
+  z-index: 999;
+}
+.nav_link{
+  position: relative;
+  color: white;
+  text-decoration: none;
+  font-size: 15px;
+  padding: 5px 0;
+}
+.nav_link::after{
+ content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 0;
+  height: 2px;
+  background-color: #cddcff;
+  transition: width 0.3s ease;
+}
+.nav_link:hover::after{
+  width: 100%;
+}
+.nav_taggle {
+  width: 30px;
+  height: 30px;
+  background-image: var(--menu-icon);
+  background-size: cover;
+  cursor: pointer;
+  z-index: 1001;
+}
+
+/* ===== CONTENIDO ===== */
+.container {
+  min-height: 100vh;
+  padding-top: 80px;      /* 🔑 espacio para el header */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ===== CARD LOGIN ===== */
+.boxshadow {
+  width: 90%;
+  max-width: 350px;
+  min-height: 420px;
+  background: rgba(225, 225, 225, 0.15);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.9);
+  border-radius: 12px;
+  padding: 30px;
+  backdrop-filter: blur(12px);
+}
+
+header {
+  text-align: center;
+}
+
+.avatar {
+  width: 90px;
+  max-width: 40%;
+  border-radius: 50%;
+  box-shadow: 0 20px 40px rgb(28, 19, 19);
+  margin-bottom: 15px;
+}
+
+input {
+  width: 100%;
+  height: 45px;
+  margin-top: 15px;
+  border-radius: 6px;
+  border: none;
+  padding: 10px;
+  box-sizing: border-box;
+  font-size: 14px;
+}
+
+.password-box {
+  position: relative;
+}
+
+.password-box .eye {
+  position: absolute;
+  right: 20px;
+  top: 60%;
+  transform: translateY(-50%);
+  font-size: 20px;
+  color: rgb(114, 122, 122);
+  cursor: pointer;
+}
+
+.password-box input {
+  padding-right: 40px;
+}
+
+.haz {
+  display: block;
+  margin-top: 12px;
+  text-align: center;
+  font-size: 13px;
+  color: rgb(114, 122, 122);
+  text-decoration: none;
+}
+
+.haz:hover {
+  color: #cddcff;
+  text-decoration: underline;
+}
+
+.myButton {
+  width: 100%;
+  margin-top: 20px;
+  padding: 12px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+  background-color: rgb(130, 128, 135);
+  transition: all 0.3s ease;
+}
+
+.myButton:hover {
+  background-color: #cddcff;
+  color: white;
+  transform: translateY(-2px);
+}
+
+a.toker {
+  text-decoration: none;
+  color: inherit;
+}
+
+.bienvenido {
+  font-size: 20px;
+  color: #7f8084;
+  margin-bottom: 10px;
+  opacity: 0;
+  transform: translateY(8px);
+  animation: aparecerSuave 1.4s ease forwards;
+}
+
+@keyframes aparecerSuave {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.registrar {
+  display: block;
+  margin-top: 18px;
+  text-align: center;
+  font-size: 13px;
+  color: rgb(114, 122, 122);
+  text-decoration: none;
+  opacity: 0;
+  transform: translateY(6px);
+  animation: aparecerRegistro 0.8s ease forwards;
+  animation-delay: 0.5s;
+}
+
+.registrar:hover {
+  color: #cddcff;
+  text-decoration: underline;
+}
+
+@keyframes aparecerRegistro {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 400px) {
+  .boxshadow {
+    padding: 20px;
+  }
+
+  .avatar {
+    width: 80px;
+  }
+
+  input {
+    height: 42px;
+  }
+}
+@media (min-width: 764px) {
+
+  /* ocultar hamburguesa */
+  .nav_taggle {
+    display: none;
+  }
+
+  /* contenedor principal */
+  .nav_container {
+    display: flex;
+    align-items: center;
+  }
+
+  /* menú horizontal a la derecha */
+  .nav_list {
+    position: static;
+    transform: none;
+    height: auto;
+    background: transparent;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 2rem;
+
+    margin-left: auto; /* 🔑 empuja el menú a la derecha */
+    padding: 0;
+  }
+
+  .nav_list li {
+    list-style: none;
+  }
+
+  .nav_list li a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    position: relative;
+  }
+
+  .nav_list li a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 0;
+    height: 2px;
+    background-color: #cddcff;
+    transition: width 0.3s ease;
+  }
+
+  .nav_list li a:hover::after {
+    width: 100%;
+  }
+}
+
+
+
